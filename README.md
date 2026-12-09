@@ -6,6 +6,10 @@ SPARTIAN is an independent, modular Discord bot built with TypeScript, Node.js 2
 
 - `/help` — interactive command categories; implemented and planned items are labeled separately.
 - `/ping` — shows Discord gateway and API response latency.
+- `/avatar`, `/banner`, `/userinfo`, `/deco`, `/deco-search` — view Discord profile images, account details, avatar decorations, and search the decoration catalog.
+- `/binary`, `/encrypt`, `/decrypt`, `/2fa`, `/figlet`, `/math`, `/calc` — convert binary and text, encode or encrypt text, generate a TOTP code, render ASCII art, and safely evaluate math expressions.
+- `/qr crypto|esewa|paypal|text|upi|url` — generate private QR images locally for cryptocurrency, payment, text, and URL payloads.
+- `/sanitize-url`, `/query-link`, `/tinyurl`, `/thumbnail`, `/enlarge` — clean URLs, build search links, shorten public URLs, show YouTube thumbnails, and open custom emojis at high resolution.
 - `/say` — owner-only; sends the supplied text as a normal SPARTIAN message, without a prefix, embed, or public confirmation.
 - `/ban`, `/kick` — owner-only moderation commands.
 - `/unban`, `/timeout`, `/untimeout`, `/softban`, `/warn`, `/warnings`, `/unwarn` — moderation and persistent warning management.
@@ -81,6 +85,8 @@ Custom AutoMod inspects message text to apply configured spam, link, prohibited-
 - Server audit logging uses `GuildModeration` and `GuildVoiceStates`; these are not privileged intent toggles. Invite SPARTIAN with **View Audit Log** to receive moderation audit events. The logging channel also needs **View Channel**, **Send Messages**, and **Embed Links**.
 - Configuration commands require **Manage Server**; role configuration also requires **Manage Roles**. Server logging is disabled by default and sends only identifiers and event metadata, not message content, moderation reasons, or nickname values.
 - Keep `.env` local; it is ignored by Git.
+- Stage 1 utility commands require no API keys. QR images are generated locally. `/deco-search` uses the public Blikk decoration catalog and `/tinyurl` sends the supplied URL to TinyURL; both depend on those services being available.
+- `/2fa` returns a time-based code ephemerally. Authenticator secrets and generated codes are sensitive; SPARTIAN does not store or log them. Only enter a secret if you trust the bot instance.
 - Never share or commit Discord tokens.
 - Use a separate test server and bot during development.
 - Owner authorization uses Discord user IDs only and is checked in each protected command handler.

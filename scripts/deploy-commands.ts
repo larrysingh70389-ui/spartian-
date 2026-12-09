@@ -11,7 +11,10 @@ const requiredCommandNames = [
   'warn', 'warnings', 'unwarn', 'clear', 'purge', 'softban', 'nickname',
   'lock', 'unlock', 'slowmode', 'modlogs', 'modstats', 'case', 'automod',
   'welcome', 'goodbye', 'autorole', 'reactionrole', 'logging',
-  'ticket', 'suggest', 'suggestion', 'giveaway'
+  'ticket', 'suggest', 'suggestion', 'giveaway',
+  'avatar', 'banner', 'userinfo', 'deco', 'deco-search',
+  'binary', 'encrypt', 'decrypt', '2fa', 'figlet', 'math', 'calc',
+  'qr', 'sanitize-url', 'query-link', 'tinyurl', 'thumbnail', 'enlarge'
 ];
 const requiredAutoModSubcommands = [
   'enable', 'disable', 'status', 'config', 'spam', 'links', 'words',
@@ -25,7 +28,8 @@ const requiredSubcommands: Record<string, string[]> = {
   logging: ['enable', 'disable', 'config', 'test'],
   ticket: ['setup', 'panel', 'config', 'close', 'claim', 'reopen', 'add', 'remove', 'transcript'],
   suggestion: ['setup', 'config', 'approve', 'reject', 'status'],
-  giveaway: ['start', 'end', 'reroll', 'list', 'config']
+  giveaway: ['start', 'end', 'reroll', 'list', 'config'],
+  qr: ['crypto', 'esewa', 'paypal', 'text', 'upi', 'url']
 };
 
 function validatePayload(body: ReturnType<Awaited<ReturnType<typeof loadCommands>>[number]['data']['toJSON']>[]): void {
