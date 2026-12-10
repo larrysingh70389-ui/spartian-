@@ -5,7 +5,6 @@ import { config } from "../config.js";
 import { logger } from "../logger.js";
 
 mkdirSync(dirname(resolve(config.DATABASE_PATH)), { recursive: true });
-
 export const database: Database.Database = new Database(resolve(config.DATABASE_PATH));
 database.pragma("journal_mode = WAL");
 database.pragma("foreign_keys = ON");
@@ -19,6 +18,34 @@ database.exec(`
   );
 `);
 
+const migrations = [{
+  name: "001_reminders",
+  sql: `
+    CREATE TABLE IF NOT EXISTS reminders (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id TEXT NOT NULL,
+      message TEXT NOT NULL,
+      remind_at INTEGER NOT NULL,
+      created_at INTEGER NOT NULL,
+      status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending', 'sent', 'failed', 'cancelled')),
+      attempts INTEGER NOT NULL DEFAULT 0,
+      last_error TEXT
+    );
+    CREATE INDEX IF NOT EXISTS idx_reminders_due ON reminders(status, remind_at);
+    CREATE INDEX IF NOT EXISTS idx_reminders_user ON reminders(user_id, status, remind_at);
+  `
+}];
+
+const applyMigration = database.transaction(() => {
+  for (const migration of migrations) {
+    const exists = database.prepare("SELECT 1 FROM schema_migrations WHERE name = ?").get(migration.name);
+    if (exists) continue;
+    database.exec(migration.sql);
+    database.prepare("INSERT INTO schema_migrations (name) VALUES (?)").run(migration.name);
+    logger.info("Database migration applied", { name: migration.name });
+  }
+});
+applyMigration();
 logger.info("SQLite database initialized", { path: resolve(config.DATABASE_PATH) });
 
 export function closeDatabase(): void {
