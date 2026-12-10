@@ -41,7 +41,7 @@ The 97 entries below exclude Amenity's entire Server category (8 entries) and `c
 - [ ] `/template create`, `/template delete`, `/template edit`, `/template list`, `/template nuke`, `/template send`
 
 ### Tools (28; checkusers excluded)
-- [ ] `/2fa`, `/binary`, `/decrypt`, `/encrypt`, `/enlarge`, `/figlet`
+- [x] `/2fa`, `/binary`, `/decrypt`, `/encrypt`\n- [ ] `/enlarge`, `/figlet`
 - [ ] `/image add-stroke`, `/image invert`, `/image rotate-down`, `/image rotate-left`, `/image rotate-right`, `/image rotate-up`
 - [ ] `/instagram`, `/math`, `/query-link`, `/replace`, `/sanitize-url`
 - [ ] `/say in-embed`, `/say message`, `/search`, `/thumbnail`, `/tiktok`, `/tinyurl`, `/translate`, `/twitter`, `/wikipedia`
@@ -56,7 +56,7 @@ The 97 entries below exclude Amenity's entire Server category (8 entries) and `c
 - [x] `/userinfo`
 - [x] `/binary`
 - [x] `/math` (safe parser; no eval)
-- [x] `/sanitize-url`
+- [x] `/sanitize-url`\n- [x] `/encrypt` and `/decrypt` (AES-256-GCM with PBKDF2-SHA256; no password storage)\n- [x] `/2fa` (local RFC 6238 TOTP generation; no secret storage or logging)
 
 ## Explicitly excluded
 - All 8 entries in Amenity's Server category: channel/member/role/server info and their command groups.
