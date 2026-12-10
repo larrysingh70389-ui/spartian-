@@ -76,8 +76,10 @@ export async function convertCurrency(amount: number, from: string, to: string):
   const data = ids.length ? await requestJson<Record<string, Record<string, number>>>(`${COINGECKO}/simple/price?ids=${ids.join(",")}&vs_currencies=usd`) : {};
   const fx = await requestJson<{ result?: string; rates?: Record<string, number> }>(USD_FX);
   if (!fx.rates || fx.result !== "success") throw new Error("Fiat exchange rates are temporarily unavailable.");
-  const fromUsd = fromCoin ? data[fromCoin]?.usd : (1 / fx.rates[fromCode.toUpperCase()]);
-  const toUsd = toCoin ? data[toCoin]?.usd : (1 / fx.rates[toCode.toUpperCase()]);
+  const fromRate = fx.rates[fromCode.toUpperCase()];
+  const toRate = fx.rates[toCode.toUpperCase()];
+  const fromUsd = fromCoin ? data[fromCoin]?.usd : (typeof fromRate === "number" && fromRate > 0 ? 1 / fromRate : undefined);
+  const toUsd = toCoin ? data[toCoin]?.usd : (typeof toRate === "number" && toRate > 0 ? 1 / toRate : undefined);
   if (typeof fromUsd !== "number" || !Number.isFinite(fromUsd) || typeof toUsd !== "number" || !Number.isFinite(toUsd) || toUsd <= 0) {
     throw new Error("One of those currency rates is not currently available.");
   }
