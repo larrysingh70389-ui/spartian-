@@ -25,16 +25,16 @@ const command: Command = {
         return;
       }
       upsert.run(interaction.user.id, network, address, Date.now());
-      await interaction.reply({ content: `✅ Saved your public **${network.toUpperCase()}** address. Only you can retrieve it with `/addy get`.`, ephemeral: true });
+      await interaction.reply({ content: "Saved your public " + network.toUpperCase() + " address. Only you can retrieve it with /addy get.", ephemeral: true });
       return;
     }
     const saved = find.get(interaction.user.id, network) as { address: string } | undefined;
     if (!saved) {
-      await interaction.reply({ content: `You haven't saved a **${network.toUpperCase()}** address yet. Use `/addy set` first.`, ephemeral: true });
+      await interaction.reply({ content: "You haven't saved a " + network.toUpperCase() + " address yet. Use /addy set first.", ephemeral: true });
       return;
     }
-    const embed = new EmbedBuilder().setColor(0x5865f2).setTitle(`Your ${network.toUpperCase()} public address`)
-      .setDescription(`\`${saved.address}\``).setFooter({ text: "Visible only to you. Public addresses are not private keys." });
+    const embed = new EmbedBuilder().setColor(0x5865f2).setTitle("Your " + network.toUpperCase() + " public address")
+      .setDescription("Public address: " + saved.address).setFooter({ text: "Visible only to you. Public addresses are not private keys." });
     await interaction.reply({ embeds: [embed], ephemeral: true });
   }
 };
