@@ -45,7 +45,7 @@ The 97 entries below exclude Amenity's entire Server category (8 entries) and `c
 - [x] `/enlarge` (resize-based enlargement; not AI super-resolution)
 - [x] `/figlet`
 - [ ] `/image add-stroke`
-- [x] `/enlarge` (wsrv.nl resize-based enlargement; no AI detail reconstruction)\n- [x] `/image invert`, `/image rotate-down`, `/image rotate-left`, `/image rotate-right`, `/image rotate-up`
+- [x] `/image invert`, `/image rotate-down`, `/image rotate-left`, `/image rotate-right`, `/image rotate-up`
 - [ ] `/instagram`, `/query-link`, `/replace`, `/search`, `/thumbnail`, `/tiktok`, `/tinyurl`, `/translate`, `/twitter`, `/wikipedia`
 - [x] `/math`, `/sanitize-url`
 - [ ] `/say in-embed`, `/say message`
@@ -64,7 +64,9 @@ The 97 entries below exclude Amenity's entire Server category (8 entries) and `c
 - [x] `/2fa` (local RFC 6238 TOTP generation; no secret storage or logging)
 - [x] `/figlet` (bounded local 5×7 ASCII font)
 - [x] `/qr` (text, URL, UPI, public crypto address, eSewa and PayPal link payloads; QR rendering uses a third-party service)
-- [x] `/enlarge`, `/image invert` and `/image rotate-*` (Discord-hosted uploads transformed by wsrv.nl; third-party processing disclosure shown in the response)
+- [x] `/enlarge`, `/image invert` and `/image rotate-*` (Discord-hosted uploads transformed by wsrv.nl; third-party processing disclosure shown)
+- [x] `/coinflip` (cryptographically random result)
+- [x] `/dad-joke`, `/joke`, `/cat-fact`, `/dog-fact`, `/fact`, `/dictionary` (public API-backed, with timeouts and response validation)
 
 ## Explicitly excluded
 - All 8 entries in Amenity's Server category: channel/member/role/server info and their command groups.
