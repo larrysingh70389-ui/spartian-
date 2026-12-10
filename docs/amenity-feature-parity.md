@@ -25,11 +25,12 @@ The 97 entries below exclude Amenity's entire Server category (8 entries) and `c
 - [ ] `/suggestion`
 
 ### Fun (13)
-- [ ] `/cat-fact`, `/dad-joke`, `/dark-joke`, `/dictionary`, `/dog-fact`, `/fact`, `/faker`, `/gay-rate`, `/joke`
-- [ ] `/meme rip`, `/meme waiting`, `/meme whiteboard`
+- [x] `/cat-fact`, `/dad-joke`, `/dictionary`, `/dog-fact`, `/fact`, `/joke`
+- [ ] `/dark-joke`, `/faker`, `/gay-rate`, `/meme rip`, `/meme waiting`, `/meme whiteboard`
 
 ### Games (6)
-- [ ] `/bj`, `/blackjack`, `/coinflip`, `/mines`, `/tic-tac-toe`, `/ttt`
+- [x] `/coinflip`
+- [ ] `/bj`, `/blackjack`, `/mines`, `/tic-tac-toe`, `/ttt`
 
 ### GitHub (4)
 - [ ] `/github pull-request`, `/github repo`, `/github user`
@@ -41,12 +42,11 @@ The 97 entries below exclude Amenity's entire Server category (8 entries) and `c
 - [ ] `/template create`, `/template delete`, `/template edit`, `/template list`, `/template nuke`, `/template send`
 
 ### Tools (28; checkusers excluded)
-- [x] `/2fa`, `/binary`, `/decrypt`, `/encrypt`
-- [x] `/enlarge` (resize-based enlargement; not AI super-resolution)
-- [x] `/figlet`
+- [x] `/2fa`, `/binary`, `/decrypt`, `/encrypt`, `/enlarge`, `/figlet`
 - [ ] `/image add-stroke`
 - [x] `/image invert`, `/image rotate-down`, `/image rotate-left`, `/image rotate-right`, `/image rotate-up`
-- [ ] `/instagram`, `/query-link`, `/replace`, `/search`, `/thumbnail`, `/tiktok`, `/tinyurl`, `/translate`, `/twitter`, `/wikipedia`
+- [x] `/query-link`, `/replace`, `/translate`, `/tinyurl`, `/wikipedia`
+- [ ] `/instagram`, `/search`, `/thumbnail`, `/tiktok`, `/twitter`
 - [x] `/math`, `/sanitize-url`
 - [ ] `/say in-embed`, `/say message`
 
@@ -56,17 +56,11 @@ The 97 entries below exclude Amenity's entire Server category (8 entries) and `c
 - [x] `/qr crypto`, `/qr esewa`, `/qr paypal`, `/qr text`, `/qr upi`, `/qr url`
 
 ## Implemented
-- [x] `/avatar`, `/banner`, `/userinfo`
-- [x] `/binary`
-- [x] `/math` (safe parser; no eval)
-- [x] `/sanitize-url`
-- [x] `/encrypt` and `/decrypt` (AES-256-GCM with PBKDF2-SHA256; no password storage)
-- [x] `/2fa` (local RFC 6238 TOTP generation; no secret storage or logging)
-- [x] `/figlet` (bounded local 5×7 ASCII font)
-- [x] `/qr` (text, URL, UPI, public crypto address, eSewa and PayPal link payloads; QR rendering uses a third-party service)
-- [x] `/enlarge`, `/image invert` and `/image rotate-*` (Discord-hosted uploads transformed by wsrv.nl; third-party processing disclosure shown)
-- [x] `/coinflip` (cryptographically random result)
-- [x] `/dad-joke`, `/joke`, `/cat-fact`, `/dog-fact`, `/fact`, `/dictionary` (public API-backed, with timeouts and response validation)
+- [x] User profile utilities: `/avatar`, `/banner`, `/userinfo`
+- [x] Text/security tools: `/binary`, `/math` (safe parser), `/sanitize-url`, `/encrypt`, `/decrypt`, `/2fa` (local TOTP)
+- [x] Visual tools: `/figlet`, `/qr`, `/enlarge`, `/image invert`, `/image rotate-*`
+- [x] Fun: `/coinflip`, `/dad-joke`, `/joke`, `/cat-fact`, `/dog-fact`, `/fact`, `/dictionary`
+- [x] Other tools: `/query-link`, `/replace`, `/tinyurl`, `/translate`, `/wikipedia`
 
 ## Explicitly excluded
 - All 8 entries in Amenity's Server category: channel/member/role/server info and their command groups.
