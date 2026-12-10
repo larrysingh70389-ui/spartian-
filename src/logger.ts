@@ -1,23 +1,29 @@
-import { config } from './config.js';
+import { config } from "./config.js";
 
-type Level = 'debug' | 'info' | 'warn' | 'error';
-const ranks: Record<Level, number> = { debug: 10, info: 20, warn: 30, error: 40 };
-const threshold = config.logLevel;
+const levels = ["debug", "info", "warn", "error"] as const;
+type LogLevel = (typeof levels)[number];
 
-function write(level: Level, message: string, meta?: unknown): void {
-  if (ranks[level] < (ranks[threshold] ?? 20)) return;
-  const line = JSON.stringify({
+function shouldLog(level: LogLevel): boolean {
+  return levels.indexOf(level) >= levels.indexOf(config.LOG_LEVEL);
+}
+
+function write(level: LogLevel, message: string, context?: unknown): void {
+  if (!shouldLog(level)) return;
+  const line = {
     timestamp: new Date().toISOString(),
     level,
     message,
-    ...(meta === undefined ? {} : { meta })
-  });
-  (level === 'error' ? console.error : level === 'warn' ? console.warn : console.log)(line);
+    ...(context === undefined ? {} : { context })
+  };
+  const output = JSON.stringify(line);
+  if (level === "error") console.error(output);
+  else if (level === "warn") console.warn(output);
+  else console.log(output);
 }
 
 export const logger = {
-  debug: (message: string, meta?: unknown) => write('debug', message, meta),
-  info: (message: string, meta?: unknown) => write('info', message, meta),
-  warn: (message: string, meta?: unknown) => write('warn', message, meta),
-  error: (message: string, meta?: unknown) => write('error', message, meta)
+  debug: (message: string, context?: unknown) => write("debug", message, context),
+  info: (message: string, context?: unknown) => write("info", message, context),
+  warn: (message: string, context?: unknown) => write("warn", message, context),
+  error: (message: string, context?: unknown) => write("error", message, context)
 };

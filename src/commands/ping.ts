@@ -1,17 +1,15 @@
-import { SlashCommandBuilder } from 'discord.js';
-import type { SpartianCommand } from './types.js';
+import { SlashCommandBuilder } from "discord.js";
+import type { Command } from "./types.js";
 
-export const pingCommand: SpartianCommand = {
+const command: Command = {
   data: new SlashCommandBuilder()
-    .setName('ping')
-    .setDescription('Check Spartian response and Discord latency.'),
+    .setName("ping")
+    .setDescription("Check Spartian's response time."),
   async execute(interaction) {
-    const startedAt = Date.now();
-    await interaction.reply({ content: 'Checking Discord connection…', ephemeral: true });
-    const responseLatency = Date.now() - startedAt;
-    const gatewayLatency = interaction.client.ws.ping;
-    await interaction.editReply(
-      `**SPARTIAN • Pong!**\nGateway latency: **${gatewayLatency} ms**\nAPI response: **${responseLatency} ms**`
-    );
+    const sent = await interaction.reply({ content: "Pinging…", fetchReply: true });
+    const roundTrip = sent.createdTimestamp - interaction.createdTimestamp;
+    await interaction.editReply(`Pong! API: ${Math.round(interaction.client.ws.ping)}ms · Round trip: ${roundTrip}ms`);
   }
 };
+
+export default command;

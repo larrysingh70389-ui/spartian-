@@ -1,9 +1,10 @@
 name: Spartian CI
+
 on:
   push:
-    branches: [main, development]
+    branches: [master]
   pull_request:
-    branches: [main, development]
+    branches: [master]
 
 jobs:
   validate:

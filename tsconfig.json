@@ -14,9 +14,6 @@
     "declaration": true,
     "sourceMap": true
   },
-  "ts-node": {
-    "experimentalResolver": true
-  },
-  "include": ["index.ts", "src/**/*.ts", "scripts/**/*.ts"],
+  "include": ["src/**/*.ts", "scripts/**/*.ts"],
   "exclude": ["node_modules", "dist", "tests"]
 }

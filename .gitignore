@@ -1,21 +1,9 @@
 node_modules/
 dist/
+coverage/
 data/
-data/*.db
-data/*.db-wal
-data/*.db-shm
 .env
 .env.*
 !.env.example
-coverage/
-logs/
-backup/
-backups/
-local-backups/
-local_backups/
-local backups/
 *.log
-*.bak
-*.backup
-*.backup.*
 .DS_Store

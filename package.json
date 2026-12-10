@@ -10,8 +10,7 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc -p tsconfig.json",
-    "prestart": "npm run build",
-    "start": "node index.js",
+    "start": "node dist/src/index.js",
     "deploy:commands": "tsx scripts/deploy-commands.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

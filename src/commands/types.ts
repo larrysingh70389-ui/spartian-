@@ -1,11 +1,6 @@
-import type {
-  ChatInputCommandInteraction,
-  SlashCommandBuilder,
-  SlashCommandOptionsOnlyBuilder,
-  SlashCommandSubcommandsOnlyBuilder
-} from 'discord.js';
+import type { ChatInputCommandInteraction, SlashCommandBuilder } from "discord.js";
 
-export interface SpartianCommand {
-  data: SlashCommandBuilder | SlashCommandOptionsOnlyBuilder | SlashCommandSubcommandsOnlyBuilder;
+export interface Command {
+  data: SlashCommandBuilder;
   execute(interaction: ChatInputCommandInteraction): Promise<void>;
 }
