@@ -36,10 +36,10 @@ The 97 entries below exclude Amenity's entire Server category (8 entries) and `c
 - [ ] `/github pull-request`, `/github repo`, `/github user`
 
 ### Reminders (5)
-- [ ] `/reminder create`, `/reminder delete`, `/reminder list`, `/reminder nuke`
+- [x] `/reminder create`, `/reminder delete`, `/reminder list`, `/reminder nuke` (four operations grouped under one slash command)
 
 ### Templates (7)
-- [ ] `/template create`, `/template delete`, `/template edit`, `/template list`, `/template nuke`, `/template send`
+- [x] `/template create`, `/template delete`, `/template edit`, `/template list`, `/template nuke`, `/template send` (six operations grouped under one slash command)
 
 ### Tools (28; checkusers excluded)
 - [x] `/2fa`, `/binary`, `/decrypt`, `/encrypt`, `/enlarge`, `/figlet`
@@ -61,6 +61,8 @@ The 97 entries below exclude Amenity's entire Server category (8 entries) and `c
 - [x] Visual tools: `/figlet`, `/qr`, `/enlarge`, `/image invert`, `/image rotate-*`
 - [x] Fun: `/coinflip`, `/dad-joke`, `/joke`, `/cat-fact`, `/dog-fact`, `/fact`, `/dictionary`
 - [x] Other tools: `/query-link`, `/replace`, `/tinyurl`, `/translate`, `/wikipedia`
+- [x] Persistent reminders: SQLite storage, DM delivery, restart recovery, retries and per-user ownership checks.
+- [x] Persistent templates: create, edit, list, send, delete and clear; 25 per user, case-insensitive names, private storage and mention-safe sending.
 
 ## Explicitly excluded
 - All 8 entries in Amenity's Server category: channel/member/role/server info and their command groups.

@@ -18,23 +18,40 @@ database.exec(`
   );
 `);
 
-const migrations = [{
-  name: "001_reminders",
-  sql: `
-    CREATE TABLE IF NOT EXISTS reminders (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      user_id TEXT NOT NULL,
-      message TEXT NOT NULL,
-      remind_at INTEGER NOT NULL,
-      created_at INTEGER NOT NULL,
-      status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending', 'sent', 'failed', 'cancelled')),
-      attempts INTEGER NOT NULL DEFAULT 0,
-      last_error TEXT
-    );
-    CREATE INDEX IF NOT EXISTS idx_reminders_due ON reminders(status, remind_at);
-    CREATE INDEX IF NOT EXISTS idx_reminders_user ON reminders(user_id, status, remind_at);
-  `
-}];
+const migrations = [
+  {
+    name: "001_reminders",
+    sql: `
+      CREATE TABLE IF NOT EXISTS reminders (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id TEXT NOT NULL,
+        message TEXT NOT NULL,
+        remind_at INTEGER NOT NULL,
+        created_at INTEGER NOT NULL,
+        status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending', 'sent', 'failed', 'cancelled')),
+        attempts INTEGER NOT NULL DEFAULT 0,
+        last_error TEXT
+      );
+      CREATE INDEX IF NOT EXISTS idx_reminders_due ON reminders(status, remind_at);
+      CREATE INDEX IF NOT EXISTS idx_reminders_user ON reminders(user_id, status, remind_at);
+    `
+  },
+  {
+    name: "002_templates",
+    sql: `
+      CREATE TABLE IF NOT EXISTS templates (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id TEXT NOT NULL,
+        name TEXT NOT NULL COLLATE NOCASE,
+        content TEXT NOT NULL,
+        created_at INTEGER NOT NULL,
+        updated_at INTEGER NOT NULL,
+        UNIQUE(user_id, name)
+      );
+      CREATE INDEX IF NOT EXISTS idx_templates_user ON templates(user_id, name COLLATE NOCASE);
+    `
+  }
+];
 
 const applyMigration = database.transaction(() => {
   for (const migration of migrations) {
