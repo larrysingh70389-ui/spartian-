@@ -23,7 +23,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
     await command.execute(interaction);
   } catch (error) {
     logger.error("Command execution failed", { command: interaction.commandName, error: String(error) });
-    const response = { content: "Something went wrong while running that command.", flags: MessageFlags.Ephemeral };
+    const response = { content: "Something went wrong while running that command.", flags: MessageFlags.Ephemeral as const };
     if (interaction.replied || interaction.deferred) await interaction.followUp(response);
     else await interaction.reply(response);
   }

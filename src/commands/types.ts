@@ -1,6 +1,9 @@
-import type { ChatInputCommandInteraction, SlashCommandBuilder } from "discord.js";
+import type { ChatInputCommandInteraction, RESTPostAPIChatInputApplicationCommandsJSONBody } from "discord.js";
 
 export interface Command {
-  data: SlashCommandBuilder;
+  data: {
+    name: string;
+    toJSON(): RESTPostAPIChatInputApplicationCommandsJSONBody;
+  };
   execute(interaction: ChatInputCommandInteraction): Promise<void>;
 }

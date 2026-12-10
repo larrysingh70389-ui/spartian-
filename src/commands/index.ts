@@ -7,9 +7,7 @@ import type { Command } from "./types.js";
 const directory = fileURLToPath(new URL(".", import.meta.url));
 
 export async function loadCommands(): Promise<Map<string, Command>> {
-  const files = (await readdir(directory)).filter(
-    (file) => /\.(ts|js)$/.test(file) && file !== "index.ts" && file !== "index.js" && file !== "types.ts" && file !== "types.js"
-  );
+  const files = (await readdir(directory)).filter((file) => file.endsWith(".js") && file !== "index.js" && file !== "types.js");
   const commands = new Map<string, Command>();
 
   for (const file of files) {
