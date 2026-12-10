@@ -3,8 +3,9 @@ import { renderFiglet } from "../src/utils/figlet.js";
 
 describe("renderFiglet", () => {
   it("renders block ASCII text", () => {
-    expect(renderFiglet("A").split("\n")).toHaveLength(7);
-    expect(renderFiglet("A")[1]).toContain("#   #");
+    const rows = renderFiglet("A").split("\n");
+    expect(rows).toHaveLength(7);
+    expect(rows[1]).toContain("#   #");
   });
   it("rejects empty, long, and unsupported input", () => {
     expect(() => renderFiglet(" ")).toThrow();

@@ -41,22 +41,30 @@ The 97 entries below exclude Amenity's entire Server category (8 entries) and `c
 - [ ] `/template create`, `/template delete`, `/template edit`, `/template list`, `/template nuke`, `/template send`
 
 ### Tools (28; checkusers excluded)
-- [x] `/2fa`, `/binary`, `/decrypt`, `/encrypt`\n- [ ] `/enlarge`\n- [x] `/figlet`
-- [ ] `/image add-stroke`, `/image invert`, `/image rotate-down`, `/image rotate-left`, `/image rotate-right`, `/image rotate-up`
-- [ ] `/instagram`, `/math`, `/query-link`, `/replace`, `/sanitize-url`
-- [ ] `/say in-embed`, `/say message`, `/search`, `/thumbnail`, `/tiktok`, `/tinyurl`, `/translate`, `/twitter`, `/wikipedia`
+- [x] `/2fa`, `/binary`, `/decrypt`, `/encrypt`
+- [ ] `/enlarge`
+- [x] `/figlet`
+- [ ] `/image add-stroke`
+- [x] `/image invert`, `/image rotate-down`, `/image rotate-left`, `/image rotate-right`, `/image rotate-up`
+- [ ] `/instagram`, `/query-link`, `/replace`, `/search`, `/thumbnail`, `/tiktok`, `/tinyurl`, `/translate`, `/twitter`, `/wikipedia`
+- [x] `/math`, `/sanitize-url`
+- [ ] `/say in-embed`, `/say message`
 
 ### Utility (13)
-- [ ] `/avatar`, `/banner`, `/deco`, `/deco-search`, `/ping`, `/userinfo`
+- [x] `/avatar`, `/banner`, `/ping`, `/userinfo`
+- [ ] `/deco`, `/deco-search`
 - [x] `/qr crypto`, `/qr esewa`, `/qr paypal`, `/qr text`, `/qr upi`, `/qr url`
 
 ## Implemented
-- [x] `/avatar`
-- [x] `/banner`
-- [x] `/userinfo`
+- [x] `/avatar`, `/banner`, `/userinfo`
 - [x] `/binary`
 - [x] `/math` (safe parser; no eval)
-- [x] `/sanitize-url`\n- [x] `/encrypt` and `/decrypt` (AES-256-GCM with PBKDF2-SHA256; no password storage)\n- [x] `/2fa` (local RFC 6238 TOTP generation; no secret storage or logging)\n- [x] `/figlet` (bounded local 5×7 ASCII font)\n- [x] `/qr` (text, URL, UPI, public crypto address, eSewa and PayPal link payloads; QR rendering uses a third-party service)
+- [x] `/sanitize-url`
+- [x] `/encrypt` and `/decrypt` (AES-256-GCM with PBKDF2-SHA256; no password storage)
+- [x] `/2fa` (local RFC 6238 TOTP generation; no secret storage or logging)
+- [x] `/figlet` (bounded local 5×7 ASCII font)
+- [x] `/qr` (text, URL, UPI, public crypto address, eSewa and PayPal link payloads; QR rendering uses a third-party service)
+- [x] `/image invert` and `/image rotate-*` (Discord-hosted uploads transformed by wsrv.nl; third-party processing disclosure shown in the response)
 
 ## Explicitly excluded
 - All 8 entries in Amenity's Server category: channel/member/role/server info and their command groups.
