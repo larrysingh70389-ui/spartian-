@@ -33,27 +33,27 @@ export function evaluateMathExpression(input: string): number {
   }
 
   function power(): number {
-    const base = unary();
-    if (consume("^")) return checked(base ** power());
+    const base = primary();
+    if (consume("^")) return checked(base ** unary());
     return base;
   }
 
   function unary(): number {
     if (consume("+")) return unary();
     if (consume("-")) return -unary();
-    return primary();
+    return power();
   }
 
   function term(): number {
-    let value = power();
+    let value = unary();
     while (true) {
-      if (consume("*")) value = checked(value * power());
+      if (consume("*")) value = checked(value * unary());
       else if (consume("/")) {
-        const divisor = power();
+        const divisor = unary();
         if (divisor === 0) throw new Error("Cannot divide by zero.");
         value = checked(value / divisor);
       } else if (consume("%")) {
-        const divisor = power();
+        const divisor = unary();
         if (divisor === 0) throw new Error("Cannot divide by zero.");
         value = checked(value % divisor);
       } else return value;
