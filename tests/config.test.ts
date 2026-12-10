@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { envSchema } from "../src/config.js";
+import { envSchema } from "../src/env-schema.js";
 
 describe("environment schema", () => {
   it("accepts valid required Discord configuration", () => {
