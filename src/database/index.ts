@@ -6,7 +6,7 @@ import { logger } from "../logger.js";
 
 mkdirSync(dirname(resolve(config.DATABASE_PATH)), { recursive: true });
 
-export const database = new Database(resolve(config.DATABASE_PATH));
+export const database: Database.Database = new Database(resolve(config.DATABASE_PATH));
 database.pragma("journal_mode = WAL");
 database.pragma("foreign_keys = ON");
 database.pragma("busy_timeout = 5000");
