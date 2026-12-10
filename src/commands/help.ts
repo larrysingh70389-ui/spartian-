@@ -2,19 +2,19 @@ import { EmbedBuilder, SlashCommandBuilder } from "discord.js";
 import type { Command } from "./types.js";
 
 const command: Command = {
-  data: new SlashCommandBuilder()
-    .setName("help")
-    .setDescription("Show available Spartian commands."),
+  data: new SlashCommandBuilder().setName("help").setDescription("Show available Spartian commands."),
   async execute(interaction) {
     const embed = new EmbedBuilder()
       .setColor(0x5865f2)
       .setTitle("SPARTIAN — Help")
-      .setDescription("Your modular all-in-one Discord bot.")
+      .setDescription("Utility and tool commands currently available.")
       .addFields(
         { name: "General", value: "`/help` — Show this help menu.\n`/ping` — Check bot latency." },
+        { name: "User utilities", value: "`/avatar` — View an avatar.\n`/banner` — View a profile banner.\n`/userinfo` — View public user information." },
+        { name: "Tools", value: "`/binary` — Convert text and binary.\n`/math` — Safely calculate an expression.\n`/sanitize-url` — Remove common tracking parameters." },
         { name: "Owner", value: "`/say` — Send a message as the bot (authorized owners only)." }
       )
-      .setFooter({ text: "More modules will be added in stages." });
+      .setFooter({ text: "More feature modules will be added in stages." });
     await interaction.reply({ embeds: [embed], ephemeral: true });
   }
 };
