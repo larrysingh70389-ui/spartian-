@@ -50,6 +50,18 @@ const migrations = [
       );
       CREATE INDEX IF NOT EXISTS idx_templates_user ON templates(user_id, name COLLATE NOCASE);
     `
+  },
+  {
+    name: "003_crypto_addresses",
+    sql: `
+      CREATE TABLE IF NOT EXISTS crypto_addresses (
+        user_id TEXT NOT NULL,
+        network TEXT NOT NULL,
+        address TEXT NOT NULL,
+        updated_at INTEGER NOT NULL,
+        PRIMARY KEY(user_id, network)
+      );
+    `
   }
 ];
 

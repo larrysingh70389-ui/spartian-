@@ -7,7 +7,7 @@ Spartian independently implements the user-facing functionality, not Amenity's s
 
 ## Included scope
 
-The 97 entries below exclude Amenity's entire Server category (8 entries) and `checkusers` (1 server/member-scanning utility), in accordance with the project requirement to omit server-management and moderation features.
+The target excludes Amenity's entire Server category (8 entries), `checkusers` (1 server/member-scanning utility), and all game commands, as requested. Moderation and server-management features remain excluded.
 
 ### AI (3)
 - [ ] `/ai`
@@ -15,10 +15,10 @@ The 97 entries below exclude Amenity's entire Server category (8 entries) and `c
 - [ ] `/image-gen`
 
 ### Crypto (16)
-- [ ] `/addy get`, `/addy set`
-- [ ] `/balance eth`, `/balance ltc`, `/balance sol`, `/balance usdt-bep20`
-- [ ] `/convert`, `/price`
-- [ ] `/txid btc`, `/txid eth`, `/txid ltc`, `/txid sol`, `/txid usdt-bep20`
+- [x] `/addy get`, `/addy set`
+- [x] `/balance eth`, `/balance ltc`, `/balance sol`, `/balance usdt-bep20`
+- [x] `/convert`, `/price`
+- [x] `/txid btc`, `/txid eth`, `/txid ltc`, `/txid sol`, `/txid usdt-bep20`
 
 ### Feedback (2)
 - [ ] `/report`
@@ -28,18 +28,17 @@ The 97 entries below exclude Amenity's entire Server category (8 entries) and `c
 - [x] `/cat-fact`, `/dad-joke`, `/dictionary`, `/dog-fact`, `/fact`, `/joke`
 - [ ] `/dark-joke`, `/faker`, `/gay-rate`, `/meme rip`, `/meme waiting`, `/meme whiteboard`
 
-### Games (6)
-- [x] `/coinflip`
-- [ ] `/bj`, `/blackjack`, `/mines`, `/tic-tac-toe`, `/ttt`
+### Games (excluded by request)
+- [ ] No game commands will be implemented.
 
 ### GitHub (4)
 - [ ] `/github pull-request`, `/github repo`, `/github user`
 
-### Reminders (5)
-- [x] `/reminder create`, `/reminder delete`, `/reminder list`, `/reminder nuke` (four operations grouped under one slash command)
+### Reminders
+- [x] `/reminder create`, `/reminder delete`, `/reminder list`, `/reminder nuke`
 
-### Templates (7)
-- [x] `/template create`, `/template delete`, `/template edit`, `/template list`, `/template nuke`, `/template send` (six operations grouped under one slash command)
+### Templates
+- [x] `/template create`, `/template delete`, `/template edit`, `/template list`, `/template nuke`, `/template send`
 
 ### Tools (28; checkusers excluded)
 - [x] `/2fa`, `/binary`, `/decrypt`, `/encrypt`, `/enlarge`, `/figlet`
@@ -61,20 +60,18 @@ The 97 entries below exclude Amenity's entire Server category (8 entries) and `c
 - [x] Visual tools: `/figlet`, `/qr`, `/enlarge`, `/image invert`, `/image rotate-*`
 - [x] Fun: `/coinflip`, `/dad-joke`, `/joke`, `/cat-fact`, `/dog-fact`, `/fact`, `/dictionary`
 - [x] Other tools: `/query-link`, `/replace`, `/tinyurl`, `/translate`, `/wikipedia`
-- [x] Persistent reminders: SQLite storage, DM delivery, restart recovery, retries and per-user ownership checks.
-- [x] Persistent templates: create, edit, list, send, delete and clear; 25 per user, case-insensitive names, private storage and mention-safe sending.
+- [x] Persistent reminders and templates.
+- [x] Crypto commands: public address book, ETH/LTC/SOL/USDT-BEP20 balances, price lookup, crypto/fiat conversion and BTC/ETH/LTC/SOL/BSC transaction lookups.
 
 ## Explicitly excluded
-- All 8 entries in Amenity's Server category: channel/member/role/server info and their command groups.
-- `/checkusers` (member/account-age scanning).
-- All moderation and server-management functionality.
+- All 8 entries in Amenity's Server category.
+- `/checkusers`.
+- All moderation, server-management and game functionality.
 
-## Implementation requirements
-- Use Discord slash-command groups/subcommands where appropriate.
-- Keep top-level application-command count below Discord's 100-command limit.
-- Crypto features accept public addresses only. Never request or store seed phrases/private keys.
-- `/2fa` computes TOTP locally and never logs or transmits the secret.
-- `/math` uses a safe expression parser; never use `eval()`.
-- `/gay-rate` is a fictional random joke only; do not infer or label a real person's sexual orientation.
-- External integrations must fail gracefully when credentials, APIs, or providers are unavailable.
-- Every command must have validation, user-friendly errors, cooldown/rate limiting where needed, and tests.
+## Crypto safety and reliability
+- Only public wallet addresses are accepted; never request, store or transmit seed phrases or private keys.
+- Saved addresses are private to the Discord user who saved them.
+- Public blockchain RPC/explorer and market-data APIs are used; their availability and rate limits can affect results.
+- Rates are indicative and not financial advice; no trading, swapping or custody functionality is provided.
+- All external requests use timeouts and validate provider responses.
+- `/math` uses a safe parser; `/2fa` computes TOTP locally.
