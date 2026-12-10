@@ -19,7 +19,8 @@ const command: Command = {
         { name: "Bot account", value: user.bot ? "Yes" : "No", inline: true },
         { name: "Account created", value: `<t:${Math.floor(user.createdTimestamp / 1000)}:F>`, inline: false }
       );
-    if (user.bannerURL()) embed.setImage(user.bannerURL({ size: 1024 }));
+    const banner = user.bannerURL({ size: 1024 });
+    if (banner) embed.setImage(banner);
     await interaction.reply({ embeds: [embed] });
   }
 };
